@@ -415,3 +415,4 @@ ol.points li::marker { font-weight: 700; color: var(--ink); }
 .textlink.danger { color: var(--tomato); }
 .toast { position: sticky; bottom: 16px; padding: 12px 14px; background: var(--ink); color: #fff; border-radius: 6px; font-weight: 500; animation: open 0.25s var(--ease) both; }
 .section .field + .field { margin-top: 6px; }
+.go.demo { background: var(--sheet); color: var(--cobalt); border: 2px solid var(--cobalt); }

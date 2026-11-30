@@ -41,7 +41,7 @@ function reminderIcs(day, productName) {
 export default function Settings({ state, update, go, onLogout, onDeleteAll }) {
   const { profile, settings } = state;
   const product = state.productId ? getProduct(state.productId) : null;
-  const [name, setName] = useState(profile.name);
+  const [name, setName] = useState(profile?.name ?? '');
   const [saved, setSaved] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmChange, setConfirmChange] = useState(false);
@@ -58,9 +58,16 @@ export default function Settings({ state, update, go, onLogout, onDeleteAll }) {
     <section className="stack">
       <div className="head">
         <p className="where"><b>Settings</b></p>
-        <h2>{profile.name}'s settings</h2>
+        <h2>{profile ? `${profile.name}'s settings` : 'Your settings'}</h2>
       </div>
 
+      {!profile ? (
+        <div className="section">
+          <h3>Profile</h3>
+          <p className="soft">You're using the app without a profile. That's fine: everything still works.</p>
+          <button className="go" onClick={() => go('login')}>Create a profile (optional)</button>
+        </div>
+      ) : (
       <div className="section">
         <h3>Profile</h3>
         <form
@@ -88,6 +95,7 @@ export default function Settings({ state, update, go, onLogout, onDeleteAll }) {
           <Chips list={BOUGHT_ON} value={profile.boughtOn} onPick={(v) => setProfile({ boughtOn: v })} label="Where you bought it" />
         </div>
       </div>
+      )}
 
       <div className="section">
         <h3>Weekly check-in</h3>
@@ -165,9 +173,13 @@ export default function Settings({ state, update, go, onLogout, onDeleteAll }) {
 
       {saved && <p className="toast" role="status">{saved}</p>}
 
-      <button className="go" onClick={onLogout}>Log out</button>
-      <p className="soft small">Logging out keeps your data on this phone. You'll see a "Welcome back" screen next time.</p>
-      <button className="textlink back" onClick={() => go(state.startDate ? 'home' : 'pick')}>← Back</button>
+      {profile && (
+        <>
+          <button className="go" onClick={onLogout}>Log out</button>
+          <p className="soft small">Logging out keeps your data on this phone. You'll see a "Welcome back" screen next time.</p>
+        </>
+      )}
+      <button className="textlink back" onClick={() => go(state.startDate ? 'home' : 'welcome')}>← Back</button>
     </section>
   );
 }

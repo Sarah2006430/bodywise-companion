@@ -25,7 +25,7 @@ export default function Home({ state, update, go }) {
   return (
     <section className="stack">
       <div className="greet">
-        <p>Hi, <b>{state.profile?.name}</b></p>
+        <p>{state.profile ? <>Hi, <b>{state.profile.name}</b></> : 'Your 90-day plan'}</p>
         <button className="textlink" onClick={() => go('settings')}>Settings</button>
       </div>
       <div className="label">

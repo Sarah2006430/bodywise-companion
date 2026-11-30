@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AGE_RANGES, BOUGHT_ON } from '../data/profile';
 import Chips from '../components/Chips';
 
-export default function Login({ state, update, onDone, onFresh }) {
+export default function Login({ state, update, go, onDone, onFresh }) {
   const returning = state.profile && !state.loggedIn;
   const [name, setName] = useState('');
   const [ageRange, setAgeRange] = useState('');
@@ -64,7 +64,7 @@ export default function Login({ state, update, onDone, onFresh }) {
   return (
     <form className="stack" onSubmit={submit} noValidate>
       <div className="head">
-        <p className="where"><b>Create your profile.</b> Takes 20 seconds.</p>
+        <p className="where"><b>Create your profile (optional).</b> Takes 20 seconds.</p>
         <h2>First, a little about you.</h2>
       </div>
 
@@ -102,6 +102,9 @@ export default function Login({ state, update, onDone, onFresh }) {
       {tried && errors.agree && <span className="error">{errors.agree}</span>}
 
       <button className="go" type="submit">Create profile and continue</button>
+      <button className="textlink back" type="button" onClick={() => go(state.startDate ? 'home' : 'welcome')}>
+        Not now, continue without a profile
+      </button>
       <p className="soft small">
         Demo sign-in: your profile is saved only on this device, with no password. A real version would use phone
         number sign-in.

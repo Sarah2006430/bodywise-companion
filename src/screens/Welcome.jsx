@@ -40,9 +40,10 @@ export default function Welcome({ go, onDemo }) {
       <button className="go" onClick={() => go('pick')}>
         Start the fit check
       </button>
-      <button className="textlink" onClick={onDemo}>
-        Or see six weeks of sample check-ins
+      <button className="go demo" onClick={onDemo}>
+        See the full demo: 6 weeks in
       </button>
+      <p className="soft small">No sign-up needed. The demo loads sample check-ins so you can see the whole 90-day journey.</p>
     </section>
   );
 }

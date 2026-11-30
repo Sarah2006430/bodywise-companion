@@ -57,9 +57,13 @@ function initial() {
       state = { ...saved, productId: fromCode, answers: {}, result: null };
     }
   }
-  if (!state.loggedIn) return { state, screen: state.profile || fromCode ? 'login' : 'welcome' };
-  return { state, screen: homeFor(state) };
+  // Sign-up is optional. Only someone who created a profile and logged out sees "Welcome back".
+  if (state.profile && !state.loggedIn) return { state, screen: 'login' };
+  if (fromCode) return { state, screen: homeFor(state) };
+  return { state, screen: state.startDate ? 'home' : 'welcome' };
 }
+
+const isLocked = (s) => !!s.profile && !s.loggedIn;
 
 const OPEN_SCREENS = ['welcome', 'login', 'team', 'codes'];
 const NEEDS_PRODUCT = ['quiz', 'result', 'start', 'home', 'normal', 'routine', 'report'];
@@ -92,7 +96,7 @@ export default function App() {
 
   // Work out which screen to actually show.
   let current = screen;
-  if (!state.loggedIn && !OPEN_SCREENS.includes(current)) current = 'login';
+  if (isLocked(state) && !OPEN_SCREENS.includes(current)) current = 'login';
   if (current === 'login' && state.loggedIn) current = homeFor(state);
   if (NEEDS_PRODUCT.includes(current) && !state.productId) current = 'pick';
   if (current === 'result' && !state.result) current = 'quiz';
@@ -158,12 +162,12 @@ export default function App() {
     if (screen === 'after-login' && state.loggedIn) setScreen(homeFor(state));
   }, [screen, state]);
 
-  const showSos = state.loggedIn && state.productId && !['welcome', 'login', 'sos', 'team', 'codes', 'scan', 'settings'].includes(current);
+  const showSos = !isLocked(state) && state.productId && !['welcome', 'login', 'sos', 'team', 'codes', 'scan', 'settings'].includes(current);
 
   return (
     <div className="shell">
       <header className="topbar no-print">
-        <button className="wordmark" onClick={() => go(state.loggedIn ? homeFor(state) : 'welcome')}>
+        <button className="wordmark" onClick={() => go(state.startDate && !isLocked(state) ? 'home' : 'welcome')}>
           Bodywise <em>companion</em>
         </button>
         {showSos && (
@@ -185,10 +189,10 @@ export default function App() {
         </p>
         <p>Concept app for the Mosaic Fellowship Builder Round. Not an official Bodywise app.</p>
         <nav aria-label="Footer">
-          {state.loggedIn ? (
-            <button onClick={() => go('settings')}>Settings</button>
+          {isLocked(state) ? (
+            <button onClick={() => go('login')}>Log in</button>
           ) : (
-            <button onClick={() => go('login')}>{state.profile ? 'Log in' : 'Sign up'}</button>
+            <button onClick={() => go('settings')}>Settings</button>
           )}
           <button onClick={() => go('team')}>Mosaic team view</button>
         </nav>
